@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelPal - AI旅行规划助手</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-plane"></i>
+                    <h1>TravelPal</h1>
+                </div>
+                <p class="subtitle">AI智能旅行规划助手</p>
+            </div>
+        </header>
+
+        <!-- 聊天区域 -->
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <!-- 欢迎消息 -->
+                <div class="message assistant-message">
+                    <div class="message-content">
+                        <div class="message-header">
+                            <i class="fas fa-robot"></i>
+                            <span>TravelPal</span>
+                            <span class="timestamp" id="welcomeTime"></span>
+                        </div>
+                        <div class="message-text">
+                            <p>👋 欢迎使用 TravelPal！</p>
+                            <p>我是您的AI旅行规划助手，可以帮您：</p>
+                            <ul>
+                                <li>🗺️ 制定个性化旅行计划</li>
+                                <li>🏨 推荐优质住宿</li>
+                                <li>🍽️ 发现当地美食</li>
+                                <li>🚗 规划交通路线</li>
+                                <li>🌤️ 查询天气信息</li>
+                            </ul>
+                            <p>请告诉我您的旅行需求，比如："和父母下周末去杭州放松两天"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="请描述您的旅行需求..." 
+                        rows="1"
+                        maxlength="1000"
+                    ></textarea>
+                    <button id="sendButton" class="send-button">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-footer">
+                    <span class="char-count" id="charCount">0/1000</span>
+                    <span class="tips">按 Enter 发送，Shift+Enter 换行</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 加载状态 - 只在右上角显示文字，不遮挡内容 -->
+        <div class="loading-text-top-right" id="loadingIndicator" style="display: none;">
+            TravelPal 正在思考中...
+        </div>
+    </div>
+
+    <!-- 脚本 -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

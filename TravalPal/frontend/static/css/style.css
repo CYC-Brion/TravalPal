@@ -1,0 +1,620 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.1);
+}
+
+/* 头部样式 */
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px 30px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.logo i {
+    font-size: 2.5rem;
+    color: #ffd700;
+}
+
+.logo h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* 聊天容器 */
+.chat-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 30px;
+    background: #f8f9fa;
+    position: relative;
+    z-index: 100; /* 确保对话内容在加载提示之上 */
+}
+
+/* 消息样式 */
+.message {
+    margin-bottom: 20px;
+    animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-content {
+    max-width: 80%;
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e9ecef;
+}
+
+.user-message .message-content {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    margin-left: auto;
+    border-radius: 15px 15px 5px 15px;
+}
+
+.assistant-message .message-content {
+    background: white;
+    margin-right: auto;
+    border-radius: 15px 15px 15px 5px;
+}
+
+.message-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.message-header i {
+    font-size: 1.1rem;
+}
+
+.user-message .message-header i {
+    color: #ffd700;
+}
+
+.assistant-message .message-header i {
+    color: #667eea;
+}
+
+.timestamp {
+    margin-left: auto;
+    font-size: 0.8rem;
+    opacity: 0.7;
+    font-weight: 400;
+}
+
+.message-text {
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.message-text p {
+    margin-bottom: 10px;
+}
+
+.message-text ul {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.message-text li {
+    margin-bottom: 5px;
+}
+
+/* 思考过程样式 */
+.thinking-step {
+    background: #f8f9fa;
+    border-left: 4px solid #667eea;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.9rem;
+}
+
+.thinking-step .step {
+    font-weight: 600;
+    color: #667eea;
+    margin-bottom: 5px;
+}
+
+.thinking-step .reasoning {
+    color: #666;
+    line-height: 1.5;
+}
+
+/* 工具调用样式 */
+.tool-call {
+    background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+    border: 2px solid #90caf9;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tool-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #bbdefb;
+}
+
+.tool-call .tool-name {
+    font-weight: 700;
+    color: #1976d2;
+    font-size: 1.1rem;
+}
+
+.tool-timestamp {
+    font-size: 0.8rem;
+    color: #666;
+    opacity: 0.7;
+}
+
+.tool-section {
+    margin: 15px 0;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.tool-section-title {
+    font-weight: 600;
+    color: #424242;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.tool-data {
+    background: #f5f5f5;
+    padding: 12px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin: 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.tool-data .param-key {
+    color: #1976d2;
+    font-weight: 600;
+}
+
+.tool-data .string-value {
+    color: #388e3c;
+}
+
+.tool-data .number-value {
+    color: #f57c00;
+    font-weight: 600;
+}
+
+.tool-data .boolean-value {
+    color: #7b1fa2;
+    font-weight: 600;
+}
+
+.tool-data .null-value {
+    color: #d32f2f;
+    font-style: italic;
+}
+
+.tool-data .array-value,
+.tool-data .object-value {
+    color: #616161;
+    font-style: italic;
+}
+
+.tool-result-summary {
+    background: #c8e6c9;
+    padding: 10px;
+    border-radius: 6px;
+    margin: 10px 0;
+    font-weight: 600;
+    color: #2e7d32;
+}
+
+.tool-result-info {
+    background: #fff3e0;
+    padding: 10px;
+    border-radius: 6px;
+    margin: 10px 0;
+    color: #e65100;
+    font-size: 0.9rem;
+}
+
+.tool-result-details {
+    margin: 10px 0;
+}
+
+.tool-result-details details {
+    cursor: pointer;
+    padding: 8px;
+    background: #f5f5f5;
+    border-radius: 6px;
+    margin: 5px 0;
+}
+
+.tool-result-details summary {
+    font-weight: 600;
+    color: #1976d2;
+    padding: 5px;
+    user-select: none;
+}
+
+.tool-result-details summary:hover {
+    color: #1565c0;
+}
+
+.tool-comparison,
+.tool-routes {
+    margin: 10px 0;
+    background: #fff9c4;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.tool-comparison details,
+.tool-routes details {
+    cursor: pointer;
+}
+
+.tool-comparison summary,
+.tool-routes summary {
+    font-weight: 600;
+    color: #f57f17;
+    padding: 5px;
+    user-select: none;
+}
+
+.comparison-steps,
+.route-list {
+    list-style: none;
+    padding: 10px 0 0 0;
+    margin: 0;
+}
+
+.comparison-steps li,
+.route-list li {
+    padding: 8px;
+    margin: 5px 0;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 4px;
+    border-left: 3px solid #fbc02d;
+    line-height: 1.5;
+}
+
+.comparison-steps li:before {
+    content: "→ ";
+    color: #f57f17;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* 美食信息样式 */
+.restaurant-item {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border-left: 3px solid #ff9800;
+}
+
+.restaurant-item strong {
+    color: #e65100;
+    font-size: 1rem;
+}
+
+.restaurant-item .distance {
+    color: #1976d2;
+    font-size: 0.85rem;
+    margin-left: 8px;
+}
+
+.restaurant-item .rating {
+    color: #f57c00;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.restaurant-item .price {
+    color: #388e3c;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.restaurant-item .specialties {
+    color: #616161;
+    font-size: 0.9rem;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+.restaurant-item .address {
+    color: #757575;
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+/* 酒店信息样式 */
+.hotel-item {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border-left: 3px solid #2196f3;
+}
+
+.hotel-item strong {
+    color: #1565c0;
+    font-size: 1rem;
+}
+
+.hotel-item .distance {
+    color: #1976d2;
+    font-size: 0.85rem;
+    margin-left: 8px;
+}
+
+.hotel-item .rating {
+    color: #f57c00;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.hotel-item .price {
+    color: #388e3c;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.hotel-item .room-type {
+    color: #7b1fa2;
+    font-weight: 500;
+    margin-left: 8px;
+    font-size: 0.9rem;
+}
+
+.hotel-item .address {
+    color: #757575;
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+.hotel-item .transportation {
+    color: #616161;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.hotel-item .hotel-restaurants {
+    color: #616161;
+    font-size: 0.9rem;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+/* 输入区域 */
+.input-container {
+    padding: 20px 30px;
+    background: white;
+    border-top: 1px solid #e9ecef;
+}
+
+.input-wrapper {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    background: #f8f9fa;
+    border-radius: 25px;
+    padding: 15px 20px;
+    border: 2px solid #e9ecef;
+    transition: border-color 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+#messageInput {
+    flex: 1;
+    border: none;
+    background: transparent;
+    resize: none;
+    outline: none;
+    font-size: 1rem;
+    line-height: 1.5;
+    max-height: 120px;
+    font-family: inherit;
+}
+
+#messageInput::placeholder {
+    color: #999;
+}
+
+.send-button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-size: 1.1rem;
+}
+
+.send-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.send-button:active {
+    transform: scale(0.95);
+}
+
+.send-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.input-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.char-count {
+    font-weight: 500;
+}
+
+/* 加载状态 - 只在右上角显示文字，不遮挡内容 */
+.loading-text-top-right {
+    position: fixed;
+    top: 10px;
+    right: 20px;
+    background: rgba(102, 126, 234, 0.85);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    z-index: 5; /* 非常低的层级，确保不遮挡对话内容 */
+    pointer-events: none; /* 完全不允许交互，确保不遮挡 */
+    animation: fadeInOut 2s infinite ease-in-out;
+    max-width: 200px; /* 限制宽度，避免遮挡 */
+}
+
+@keyframes fadeInOut {
+    0%, 100% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        height: 100vh;
+        margin: 0;
+    }
+    
+    .header {
+        padding: 15px 20px;
+    }
+    
+    .logo h1 {
+        font-size: 2rem;
+    }
+    
+    .chat-messages {
+        padding: 15px 20px;
+    }
+    
+    .message-content {
+        max-width: 90%;
+        padding: 15px;
+    }
+    
+    .input-container {
+        padding: 15px 20px;
+    }
+}
+
+/* 滚动条样式 */
+.chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
